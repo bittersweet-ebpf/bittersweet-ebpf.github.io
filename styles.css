@@ -206,8 +206,8 @@ a:hover {
 }
 
 .lb-table th {
-  text-align: left;
-  padding: 13px 18px;
+  text-align: center;
+  padding: 13px 16px;
   font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.03em;
@@ -218,13 +218,8 @@ a:hover {
   white-space: nowrap;
 }
 
-.lb-table th.num,
-.lb-table td.num {
-  text-align: right;
-}
-
 .lb-table th.visual-col {
-  width: 240px;
+  width: 170px;
 }
 
 .lb-row {
@@ -236,7 +231,8 @@ a:hover {
 }
 
 .lb-row td {
-  padding: 14px 18px;
+  text-align: center;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
   white-space: nowrap;
@@ -253,7 +249,7 @@ a:hover {
   letter-spacing: -0.01em;
 }
 
-.proj-link:hover {
+a.proj-link:hover {
   color: var(--blue);
   text-decoration: none;
 }
@@ -269,7 +265,7 @@ a:hover {
   font-weight: 600;
 }
 
-.venue-tag:hover {
+a.venue-tag:hover {
   border-color: var(--blue);
   color: var(--blue);
   text-decoration: none;
@@ -299,7 +295,7 @@ a:hover {
 .cell-inline {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 6px;
 }
 
@@ -327,45 +323,66 @@ a:hover {
   font-weight: 600;
 }
 
-/* Single-line layered horizontal bar */
-.single-track {
-  position: relative;
-  height: 10px;
-  border-radius: 999px;
-  background: #ececf0;
-  overflow: hidden;
+/* Side-by-side 3 mini vertical bars + Aegean vs. Paper gain pill */
+.gain-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 }
 
-.single-track.has-pending {
-  border: 1px dashed rgba(0, 113, 227, 0.35);
-  background: rgba(0, 113, 227, 0.05);
+.mini-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 24px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.09);
 }
 
-.track-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  border-radius: 999px;
-  box-shadow: inset -1.5px 0 0 rgba(255, 255, 255, 0.9);
-  transition: width 0.5s var(--ease);
+.mini-bar {
+  width: 7px;
+  border-radius: 3px 3px 1px 1px;
+  transition: height 0.45s var(--ease);
 }
 
-.track-layer.ebpf {
+.mini-bar.ebpf {
   background: var(--ebpf);
 }
 
-.track-layer.ebpf.regress {
+.mini-bar.ebpf.regress {
   background: var(--ebpf-red);
 }
 
-.track-layer.kfunc {
+.mini-bar.kfunc {
   background: var(--kfunc);
 }
 
-.track-layer.aegean {
-  background: var(--aegean);
-  box-shadow: none;
+.mini-bar.aegean {
+  background: linear-gradient(180deg, #5ac8fa 0%, #2997ff 45%, #0071e3 100%);
+}
+
+.mini-bar.pending {
+  height: 100%;
+  border: 1px dashed rgba(0, 113, 227, 0.4);
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.gain-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gain-pill.regress {
+  background: rgba(255, 59, 48, 0.1);
+  color: var(--ebpf-red);
 }
 
 /* Footer */

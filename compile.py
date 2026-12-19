@@ -118,7 +118,6 @@ def compile_project(rel_path):
     if point:
         for name in values:
             values[name] = mops(point["systems"].get(name))
-        metric = "%s · %s" % (metric, point["label"])
 
     venue = str(cfg.get("venue") or "")
     return {
