@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "id": "bmc",
+      "project": "BMC",
+      "venue": "NSDI '21",
+      "venueUrl": "https://www.usenix.org/conference/nsdi21/presentation/ghigoff",
+      "repoUrl": "https://github.com/bittersweet-ebpf/bmc-cache",
+      "metric": "Throughput",
+      "direction": "higher",
+      "paperMethod": "ebpf",
+      "values": {
+        "vanilla": 0.172,
+        "ebpf": 0.188,
+        "kfunc": 0.581,
+        "aegean": null
+      }
+    }
+  ]
+}

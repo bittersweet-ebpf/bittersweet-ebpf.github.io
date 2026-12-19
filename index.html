@@ -1,12 +1,65 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>bittersweet-ebpf.github.io</title>
+  <title>The Bittersweet eBPF</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>Hello from bittersweet-ebpf.github.io</h1>
-  <p>GitHub Pages deployment test succeeded.</p>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#">Bittersweet eBPF</a>
+      <a class="nav-gh" href="https://github.com/bittersweet-ebpf" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="hero">
+      <h1 class="hero-title">The <span class="accent">Bittersweet</span> eBPF.</h1>
+      <p class="hero-sub">
+        Kernel dynamic programming pairs a fixed mechanism with programmable policy. While Coding Agents remove eBPF's verifier friction, constrained bytecode and incomplete hooks still cap performance—even with kfunc. Aegean replaces the sandbox with a complete, zero-patch native base to unlock hardware-limit speedups.
+      </p>
+    </section>
+
+    <section class="leaderboard" aria-label="Leaderboard">
+      <div class="lb-head">
+        <h2 class="lb-title">Leaderboard</h2>
+        <div class="legend">
+          <span class="legend-item"><i class="dot ebpf"></i>eBPF</span>
+          <span class="legend-item"><i class="dot kfunc"></i>kfunc</span>
+          <span class="legend-item"><i class="dot aegean"></i>Aegean</span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Venue</th>
+                <th>Metric</th>
+                <th class="num">eBPF</th>
+                <th class="num">kfunc</th>
+                <th class="num">Aegean</th>
+                <th class="visual-col">Speedup</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Bittersweet eBPF</span>
+      <a href="https://github.com/bittersweet-ebpf" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
