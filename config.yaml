@@ -1,2 +1,3 @@
 projects:
   - project/bmc-cache
+  - project/bmc-cache-tcp

@@ -16,6 +16,23 @@
         "kfunc": 0.5880019000000001,
         "aegean": 0.4050784
       }
+    },
+    {
+      "id": "bmc-cache-tcp",
+      "project": "BMC-TCP",
+      "venue": "NSDI21",
+      "venueUrl": "",
+      "repoUrl": "",
+      "metric": "Throughput \u00b7 tcp",
+      "direction": "higher",
+      "paperMethod": "ebpf",
+      "paperSpeedup": 1.967509453168207,
+      "values": {
+        "vanilla": 0.4277923,
+        "ebpf": 0.4218427,
+        "kfunc": 0.42386159999999995,
+        "aegean": 0.8299795
+      }
     }
   ]
 }
