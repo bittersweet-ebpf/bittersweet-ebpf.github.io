@@ -81,7 +81,7 @@
             <td><span class="metric-name">${esc(p.metric)}</span></td>
             <td>${renderMethodCell("ebpf", spEbpf, ebpfRegress ? "regress" : "")}</td>
             <td>${renderMethodCell("kfunc", spKfunc)}</td>
-            <td>${aegeanCell}</td>
+            <td class="aegean-col">${aegeanCell}</td>
             <td>
               <div class="gain-cell">
                 <div class="mini-bars">${barEbpf}${barKfunc}${barAegean}</div>

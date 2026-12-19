@@ -125,11 +125,17 @@ a:hover {
 
 .hero-sub {
   margin: 0 auto;
-  max-width: 720px;
+  max-width: 740px;
   font-size: clamp(15.5px, 1.8vw, 18px);
   line-height: 1.65;
   color: var(--muted);
   letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.hero-sub strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Leaderboard */
@@ -220,6 +226,21 @@ a:hover {
 
 .lb-table th.visual-col {
   width: 170px;
+}
+
+.lb-table th.aegean-col {
+  color: var(--blue);
+  background: rgba(0, 113, 227, 0.065);
+  box-shadow: inset 1px 0 0 rgba(0, 113, 227, 0.12), inset -1px 0 0 rgba(0, 113, 227, 0.12);
+}
+
+.lb-table td.aegean-col {
+  background: rgba(0, 113, 227, 0.035);
+  box-shadow: inset 1px 0 0 rgba(0, 113, 227, 0.1), inset -1px 0 0 rgba(0, 113, 227, 0.1);
+}
+
+.lb-row:hover td.aegean-col {
+  background: rgba(0, 113, 227, 0.065);
 }
 
 .lb-row {
