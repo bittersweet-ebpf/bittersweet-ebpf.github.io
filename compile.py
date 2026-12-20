@@ -57,6 +57,8 @@ def point_label(exp, set_ratio):
         return "rw %d:%d" % (get_pct, set_pct)
     if exp == "tcp":
         return "tcp"
+    if exp == "udp":
+        return "udp"
     return "scale"
 
 

@@ -33,6 +33,23 @@
         "kfunc": 0.42386159999999995,
         "aegean": 0.8299795
       }
+    },
+    {
+      "id": "redqueen",
+      "project": "RedQueen",
+      "venue": "DSN24",
+      "venueUrl": "",
+      "repoUrl": "",
+      "metric": "Throughput",
+      "direction": "higher",
+      "paperMethod": "ebpf",
+      "paperSpeedup": 1.3215886731588269,
+      "values": {
+        "vanilla": 5.885892766666666,
+        "ebpf": 5.163852166666667,
+        "kfunc": 6.941407616666666,
+        "aegean": 6.824488533333334
+      }
     }
   ]
 }

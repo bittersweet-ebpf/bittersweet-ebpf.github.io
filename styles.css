@@ -7,12 +7,7 @@
   --faint: #86868b;
   --border: rgba(0, 0, 0, 0.08);
   --shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
-
   --blue: #0071e3;
-  --ebpf: #ff9500;
-  --ebpf-red: #ff3b30;
-  --kfunc: #5e5ce6;
-  --aegean: linear-gradient(90deg, #0071e3 0%, #2997ff 65%, #5ac8fa 100%);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     "Helvetica Neue", Arial, sans-serif;
@@ -36,7 +31,7 @@ body {
 }
 
 a {
-  color: var(--blue);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -114,6 +109,7 @@ a:hover {
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.032em;
+  color: var(--ink);
 }
 
 .hero-title .accent {
@@ -185,7 +181,8 @@ a:hover {
 
 .lb-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   min-width: 600px;
 }
 
@@ -193,7 +190,7 @@ a:hover {
   text-align: center;
   padding: 13px 16px;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--muted);
@@ -205,12 +202,21 @@ a:hover {
 .lb-table th.aegean-col {
   color: var(--blue);
   background: rgba(0, 113, 227, 0.08);
-  box-shadow: inset 1px 0 0 rgba(0, 113, 227, 0.14), inset 0 2px 0 var(--blue);
+  border-top: 1.5px solid rgba(0, 113, 227, 0.4);
+  border-left: 1.5px solid rgba(0, 113, 227, 0.4);
+  border-right: 1.5px solid rgba(0, 113, 227, 0.4);
+  border-top-right-radius: 19px;
 }
 
 .lb-table td.aegean-col {
   background: rgba(0, 113, 227, 0.05);
-  box-shadow: inset 1px 0 0 rgba(0, 113, 227, 0.12);
+  border-left: 1.5px solid rgba(0, 113, 227, 0.4);
+  border-right: 1.5px solid rgba(0, 113, 227, 0.4);
+}
+
+.lb-row:last-child td.aegean-col {
+  border-bottom: 1.5px solid rgba(0, 113, 227, 0.4);
+  border-bottom-right-radius: 19px;
 }
 
 .lb-row:hover td.aegean-col {
@@ -239,14 +245,13 @@ a:hover {
 
 .proj-link {
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
   letter-spacing: -0.01em;
 }
 
 a.proj-link:hover {
-  color: var(--blue);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .venue-tag {
@@ -257,67 +262,30 @@ a.proj-link:hover {
   border: 1px solid var(--border);
   color: var(--ink-2);
   font-size: 12px;
-  font-weight: 600;
-}
-
-a.venue-tag:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-  text-decoration: none;
+  font-weight: 500;
 }
 
 .metric-name {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-2);
 }
 
 .sp-val {
   font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.sp-val.best {
+  font-weight: 700;
   color: var(--ink);
 }
 
-.sp-val.regress {
-  color: var(--ebpf-red);
-}
-
-.sp-val.aegean {
-  color: var(--blue);
-  font-size: 16.5px;
-  font-weight: 750;
-}
-
-.cell-inline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.paper-badge {
-  display: inline-block;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1.5;
-}
-
-.pending-pill {
-  display: inline-block;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: rgba(0, 113, 227, 0.07);
-  border: 1px dashed rgba(0, 113, 227, 0.38);
-  color: var(--blue);
-  font-size: 11.5px;
-  font-weight: 600;
+.pending-val {
+  color: var(--faint);
+  font-size: 14px;
 }
 
 @media (max-width: 640px) {
@@ -414,27 +382,21 @@ a.venue-tag:hover {
   .lb-row td.col-aegean::before {
     content: attr(data-label);
     font-size: 10px;
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .lb-row td.col-aegean {
+  .lb-row td.col-aegean,
+  .lb-row:last-child td.col-aegean {
+    border: none;
+    border-radius: 12px;
     background: rgba(0, 113, 227, 0.09);
-    box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.24);
+    box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.28);
   }
 
   .lb-row td.col-aegean::before {
     color: var(--blue);
-  }
-
-  .cell-inline {
-    gap: 4px;
-  }
-
-  .paper-badge {
-    font-size: 9px;
-    padding: 1px 5px;
   }
 }
