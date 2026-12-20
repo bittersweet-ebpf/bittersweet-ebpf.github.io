@@ -24,16 +24,7 @@
         const spEbpf = speedup(v.ebpf, v.vanilla, dir);
         const spKfunc = speedup(v.kfunc, v.vanilla, dir);
         const spAegean = speedup(v.aegean, v.vanilla, dir);
-
-        const paperVal = v[p.paperMethod];
-        const aegeanVsPaper =
-          p.paperSpeedup != null
-            ? p.paperSpeedup
-            : speedup(v.aegean, paperVal, dir);
-
         const ebpfRegress = spEbpf != null && spEbpf < 1.0;
-        const maxSp = Math.max(1, spEbpf || 0, spKfunc || 0, spAegean || 0);
-        const hPct = (x) => Math.max(18, Math.min(100, (x / maxSp) * 100));
 
         const projHtml = p.repoUrl
           ? `<a class="proj-link" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.project)}</a>`
@@ -56,38 +47,14 @@
             ? `<span class="sp-val aegean tabular">${fmtX(spAegean)}</span>`
             : `<span class="pending-pill">Pending</span>`;
 
-        const barEbpf =
-          spEbpf != null
-            ? `<span class="mini-bar ebpf${ebpfRegress ? " regress" : ""}" style="height:${hPct(spEbpf).toFixed(0)}%" title="eBPF: ${fmtX(spEbpf)}"></span>`
-            : "";
-        const barKfunc =
-          spKfunc != null
-            ? `<span class="mini-bar kfunc" style="height:${hPct(spKfunc).toFixed(0)}%" title="kfunc: ${fmtX(spKfunc)}"></span>`
-            : "";
-        const barAegean =
-          spAegean != null
-            ? `<span class="mini-bar aegean" style="height:${hPct(spAegean).toFixed(0)}%" title="Aegean: ${fmtX(spAegean)}"></span>`
-            : `<span class="mini-bar pending" title="Aegean: Pending"></span>`;
-
-        const gainBadge =
-          aegeanVsPaper != null
-            ? `<span class="gain-pill tabular${aegeanVsPaper < 1 ? " regress" : ""}" title="Aegean vs. Paper (${esc(p.paperMethod)}): ${fmtX(aegeanVsPaper)}">${fmtX(aegeanVsPaper)}</span>`
-            : `<span class="pending-pill">Pending</span>`;
-
         return `
           <tr class="lb-row">
-            <td>${projHtml}</td>
-            <td>${venueHtml}</td>
-            <td><span class="metric-name">${esc(p.metric)}</span></td>
-            <td>${renderMethodCell("ebpf", spEbpf, ebpfRegress ? "regress" : "")}</td>
-            <td>${renderMethodCell("kfunc", spKfunc)}</td>
-            <td class="aegean-col">${aegeanCell}</td>
-            <td>
-              <div class="gain-cell">
-                <div class="mini-bars">${barEbpf}${barKfunc}${barAegean}</div>
-                ${gainBadge}
-              </div>
-            </td>
+            <td class="col-proj">${projHtml}</td>
+            <td class="col-venue">${venueHtml}</td>
+            <td class="col-metric"><span class="metric-name">${esc(p.metric)}</span></td>
+            <td class="col-ebpf" data-label="eBPF">${renderMethodCell("ebpf", spEbpf, ebpfRegress ? "regress" : "")}</td>
+            <td class="col-kfunc" data-label="kfunc">${renderMethodCell("kfunc", spKfunc)}</td>
+            <td class="col-aegean aegean-col" data-label="Aegean">${aegeanCell}</td>
           </tr>
         `;
       })
@@ -102,7 +69,7 @@
     } catch (err) {
       const tbody = document.getElementById("lb-tbody");
       if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:20px;color:#d93025;">Failed to load data/benchmarks.json (${esc(err.message)})</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:20px;color:#d93025;">Failed to load data/benchmarks.json (${esc(err.message)})</td></tr>`;
       }
     }
   }
